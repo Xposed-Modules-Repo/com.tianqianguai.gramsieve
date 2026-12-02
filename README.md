@@ -27,8 +27,8 @@
 
 ## 安装与启动<br>Setup
 
-GramSieve 89 适配官方 Telegram 13.3.1（Play 版 73461、官网版 73469），并保留官方 13.3.0 的适配。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
-GramSieve 89 supports official Telegram 13.3.1 (Play build 73461 and website build 73469) and retains compatibility with official 13.3.0. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
+GramSieve 93 登记官方 Telegram 13.4.2（Play 版 73941、官网版 73949）及 13.4.1。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
+GramSieve 93 registers official Telegram 13.4.2 (Play build 73941 and website build 73949) and 13.4.1. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
 
 官方 13.2.2 已补齐 Premium 贴纸标签隐藏的映射依赖，但仍缺少符合条件的可见标签实测；未单独验证的可选功能不能视为全部通过。<br>
 Official 13.2.2 includes the missing mapping dependencies for hiding the Premium sticker tab, but a qualifying visible tab has not been tested on a device; optional features not individually verified are not certified as passing.
@@ -42,11 +42,17 @@ The last module supporting third-party clients is **GramSieve 13.2.2 (build 85)*
 安装模块后，在 LSPosed 中启用 GramSieve，并勾选使用的受支持客户端，然后重新打开该客户端。<br>
 After installing the module, enable GramSieve in LSPosed, select the supported client you use, and reopen that client.
 
-使用 NPatch 时，在目标客户端的模块配置中选择 GramSieve，再重新打开该客户端。88 曾在改包名 Telegram 13.2.2 宿主验证加载，改包名 13.3.0 测试宿主当时未通过启动验收。13.3.1 尚无 NPatch 实机验收记录。<br>
-With NPatch, select GramSieve in the target client's module configuration, then reopen that client. Build 88 was verified to load in a renamed Telegram 13.2.2 host. The renamed 13.3.0 test host failed its startup check. NPatch with 13.3.1 still awaits device testing.
+使用补丁环境时，请选择支持 libxposed API 102 的版本。GramSieve 90 已在 NPatch 857 和 JingMatrix LSPatch 1.2（487）的官网 73719 测试包中完成冷启动并打开登录设置。两个测试包均使用注入 DEX 和内嵌模块模式。<br>
+Use a patcher that supports libxposed API 102. GramSieve 90 cold-started and opened Login settings in website build 73719 test packages made with NPatch 857 and JingMatrix LSPatch 1.2 (487). Both test packages used DEX injection and an embedded module.
 
 模块随 Telegram 运行，无需允许 GramSieve 自启动，也无需为本模块勾选“系统框架”作用域。<br>
 The module runs within Telegram; GramSieve autostart and the System Framework scope are not required.
+
+Telegram 内找不到 GramSieve 时，从桌面打开 GramSieve。诊断页会列出可识别的官方客户端及 NPatch、LSPatch 补丁客户端，显示已经收到的启动和入口记录，并支持导出报告。若没有收到宿主记录，先从诊断页打开对应客户端，再回来刷新。<br>
+If GramSieve is missing inside Telegram, open GramSieve from the launcher. The diagnostic page lists recognized official, NPatch and LSPatch clients, shows startup and settings-entry events it received, and exports a report. If there is no host report yet, open the client from the diagnostic page, then return and refresh.
+
+如果只把 GramSieve 内嵌到了补丁客户端，请另外安装同版本 GramSieve APK，桌面才会出现诊断入口。<br>
+If GramSieve is only embedded in a patched client, also install the same-version GramSieve APK to get the launcher diagnostic entry.
 
 “日志”页面提供性能记录，支持导出或通过系统分享发送日志文件；<br>
 The Logs page provides performance records and lets you export files or open the system share sheet.
@@ -100,8 +106,8 @@ Anti-recall and edit history retain content actually received and cached; enabli
 - **屏蔽消息自动已读** — 新消息到达时，在能确认不会连带读掉正常消息的情况下自动推进已读；有其他正常未读或无法确认范围时保留未读，排除规则和调试标记不触发自动已读<br>
   **Auto-read filtered messages** — advance the read position on incoming filtered messages only when normal unread messages will remain untouched; preserve unread state when other normal unread messages exist or the range cannot be verified, and never auto-read keep-rule or debug-mark matches
 
-- **完全宿主化设置** — 不提供独立应用界面；全局配置和聊天配置都在 Telegram 内完成，界面跟随宿主主题，修改后自动保存并立即生效<br>
-  **Fully host-native settings** — provides no standalone app UI; global and per-chat settings live inside Telegram, follow the host theme, and save and apply changes automatically
+- **宿主化设置** — 全局配置和聊天配置在 Telegram 内完成，界面跟随宿主主题，修改即时保存。设置页右上角放大镜打开设置搜索。<br>
+  **Host-native settings** — global and per-chat settings live inside Telegram, follow the host theme, and save changes immediately. The magnifying glass in the settings toolbar opens search.
 
 - **分类设置与规则列表** — 按功能分类导航，屏蔽规则和保留例外分别管理，支持逐条启停、搜索、编辑和批量添加<br>
   **Categorized settings and rule lists** — navigate by feature and manage block rules and keep exceptions separately, with individual toggles, search, editing and batch input
@@ -151,8 +157,8 @@ Anti-recall and edit history retain content actually received and cached; enabli
 - **回复后已读（可选，默认关闭）** — 浏览普通聊天时暂缓上报已读，消息实际发送成功后补报该会话此前的已读；后续新消息继续暂缓，失败、编辑和仅创建定时发送不触发<br>
   **Read after reply (optional, off by default)** — hold ordinary chat read receipts until a message is successfully sent to that conversation; later arrivals remain held, and failures, edits or merely scheduling a send do not release receipts
 
-- **保留阅后即焚图片（可选，默认关闭）** — 普通私聊中真实打开图片后正常上报查看，发送方按原生流程过期；接收方到期后显示“已销毁”并保留本地图片，不恢复未下载或已销毁的内容，不适用于秘密聊天<br>
-  **Keep self-destruct photos (optional, off by default)** — opening an incoming photo in a normal private chat reports viewing and lets it expire normally for the sender, while keeping a local photo marked Expired for the recipient; cannot recover undownloaded or already destroyed content and does not cover secret chats
+- **保留阅后即焚图片和视频（可选，默认关闭）** — 普通私聊中实际打开的图片和普通视频仍按原生流程上报查看并到期。完整副本保留在接收端的应用私有目录，到期后可重开，聊天中显示“已销毁”。查看时点击保存按钮，或到期后重开并选择「保存到相册」，可将已生成的完整副本另存到手机相册。此功能适用于普通私聊中本机及时缓存的媒体<br>
+  **Keep self-destruct photos and videos (optional, off by default)** — Telegram still reports viewing and expires incoming photos and standard videos normally. The complete copy stays in Telegram's private storage, and the chat shows it as Expired. Tap the save icon while viewing, or reopen the expired media and choose **Save to Gallery** to export the copy. This applies to media opened and cached in time in ordinary private chats
 
 - **编辑历史媒体查看** — 点击消息弹窗可查看编辑前内容，原始图片优先使用 Telegram 官方 PhotoViewer 并支持官方保存入口<br>
   **Edit-history media viewer** — open original pre-edit content from the message popup; original images prefer Telegram's official PhotoViewer and official save flow
@@ -177,8 +183,8 @@ Features require scenario-specific verification on each client build; adaptation
 
 ## 客户端版本支持表<br>Supported client versions
 
-下表列出 **GramSieve 89 / 13.3.1** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留最新及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
-The table lists registered official Telegram builds for **GramSieve 89 / 13.3.1**. Both the Play and website channels retain the latest and previous versions. Match the package, version name and build number when choosing a client APK.
+下表列出 **GramSieve 93 / 13.4.2** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留最新及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
+The table lists registered official Telegram builds for **GramSieve 93 / 13.4.2**. Both the Play and website channels retain the latest and previous versions. Match the package, version name and build number when choosing a client APK.
 
 ### Telegram 官方版<br>Official Telegram
 
@@ -187,8 +193,8 @@ Play package: `org.telegram.messenger`; website package: `org.telegram.messenger
 
 | Telegram 版本 / Version | Play 构建号 / Build | 官网构建号 / Website build |
 | --- | --- | --- |
-| 13.3.1 | 73461 | 73469 |
-| 13.3.0 | 73411 | 73419 |
+| 13.4.2 | 73941 | 73949 |
+| 13.4.1 | 73821 | 73829 |
 
 后续每次适配新版本时，移除窗口之外的旧版映射；历史源码与旧发行版仍保留在 Git 历史中。<br>
 When a new version is adapted, maps outside this two-version window are removed. Historical source and prior releases remain in Git history.
@@ -283,8 +289,8 @@ Turning downloads off still allows copying media Telegram has downloaded.
 达到预算后暂停新增普通副本和模块发起的媒体下载，降低预算不会删除旧文件。<br>
 At the budget, new ordinary copies and module-initiated downloads pause; lowering it does not delete old files.
 
-此预算不限制 Telegram 自身下载、数据库或另存的阅后即焚图片。<br>
-The budget excludes Telegram’s own downloads, databases and separately retained self-destruct photos.
+此预算不限制 Telegram 自身下载、数据库或另存的阅后即焚图片和视频。<br>
+The budget excludes Telegram’s own downloads, databases and separately retained self-destruct photos and videos.
 
 未及时缓存的媒体若被撤回，可能无法恢复。<br>
 Media not cached before recall may be unavailable.
@@ -353,3 +359,12 @@ Parts of GramSieve's anti-recall and edit-history design were informed by the pu
 
 GramSieve 没有引入 TeleVip-LSPosed 源码；相关功能基于 GramSieve 自身的 hook、缓存、数据库和 UI 结构独立实现。<br>
 GramSieve does not include TeleVip-LSPosed source code; the related functionality is implemented independently using GramSieve's own hooks, cache, database, and UI structure.
+
+
+### 日志保留 / Log retention
+
+每个客户端的持久日志按 64 MiB 预算轮转。内部和外部各保存一份时，每处各占 32 MiB。归档保留 14 天，各处超额时优先清理该处最旧的归档。<br>
+Each client has a 64 MiB log budget. When both internal and external copies are configured, each gets 32 MiB. Archives are kept for 14 days, and each location removes its oldest archives when it exceeds its share.
+
+活动日志及正在读取或导出的文件优先保留，可能暂时超出预算；已成功导出的文件和其他用户文件不自动删除。无需修改功能配置，正常诊断继续保留。<br>
+Active logs and files being read or exported are protected and may temporarily exceed the budget. Successful exports and other user files are not deleted automatically. No feature configuration change is required, and normal diagnostics remain available.
