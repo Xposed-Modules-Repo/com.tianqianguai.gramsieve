@@ -27,8 +27,8 @@
 
 ## 安装与启动<br>Setup
 
-GramSieve 93 登记官方 Telegram 13.4.2（Play 版 73941、官网版 73949）及 13.4.1。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
-GramSieve 93 registers official Telegram 13.4.2 (Play build 73941 and website build 73949) and 13.4.1. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
+GramSieve 114 登记官方 Telegram 13.4.4（Play 74071、官网 74079）及下表所列版本。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
+GramSieve 114 registers official Telegram 13.4.4 (Play 74071, website 74079) and the builds listed below. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
 
 官方 13.2.2 已补齐 Premium 贴纸标签隐藏的映射依赖，但仍缺少符合条件的可见标签实测；未单独验证的可选功能不能视为全部通过。<br>
 Official 13.2.2 includes the missing mapping dependencies for hiding the Premium sticker tab, but a qualifying visible tab has not been tested on a device; optional features not individually verified are not certified as passing.
@@ -42,8 +42,8 @@ The last module supporting third-party clients is **GramSieve 13.2.2 (build 85)*
 安装模块后，在 LSPosed 中启用 GramSieve，并勾选使用的受支持客户端，然后重新打开该客户端。<br>
 After installing the module, enable GramSieve in LSPosed, select the supported client you use, and reopen that client.
 
-使用补丁环境时，请选择支持 libxposed API 102 的版本。GramSieve 90 已在 NPatch 857 和 JingMatrix LSPatch 1.2（487）的官网 73719 测试包中完成冷启动并打开登录设置。两个测试包均使用注入 DEX 和内嵌模块模式。<br>
-Use a patcher that supports libxposed API 102. GramSieve 90 cold-started and opened Login settings in website build 73719 test packages made with NPatch 857 and JingMatrix LSPatch 1.2 (487). Both test packages used DEX injection and an embedded module.
+使用 NPatch 或 JingMatrix LSPatch 时，请选择支持 libxposed API 102 的版本。补丁环境的支持范围为 **Manager（Local）模式**。单独安装 GramSieve，在管理器中为目标 Telegram 副本启用 GramSieve，再重启该副本。<br>
+Use NPatch or JingMatrix LSPatch with libxposed API 102 support. The supported patching setup is **Manager (Local) mode**. Install GramSieve separately, enable it for the target Telegram copy in the manager, then restart that copy.
 
 模块随 Telegram 运行，无需允许 GramSieve 自启动，也无需为本模块勾选“系统框架”作用域。<br>
 The module runs within Telegram; GramSieve autostart and the System Framework scope are not required.
@@ -51,8 +51,8 @@ The module runs within Telegram; GramSieve autostart and the System Framework sc
 Telegram 内找不到 GramSieve 时，从桌面打开 GramSieve。诊断页会列出可识别的官方客户端及 NPatch、LSPatch 补丁客户端，显示已经收到的启动和入口记录，并支持导出报告。若没有收到宿主记录，先从诊断页打开对应客户端，再回来刷新。<br>
 If GramSieve is missing inside Telegram, open GramSieve from the launcher. The diagnostic page lists recognized official, NPatch and LSPatch clients, shows startup and settings-entry events it received, and exports a report. If there is no host report yet, open the client from the diagnostic page, then return and refresh.
 
-如果只把 GramSieve 内嵌到了补丁客户端，请另外安装同版本 GramSieve APK，桌面才会出现诊断入口。<br>
-If GramSieve is only embedded in a patched client, also install the same-version GramSieve APK to get the launcher diagnostic entry.
+桌面的诊断入口随独立安装的 GramSieve APK 提供。<br>
+The launcher diagnostic entry is provided by the separately installed GramSieve APK.
 
 “日志”页面提供性能记录，支持导出或通过系统分享发送日志文件；<br>
 The Logs page provides performance records and lets you export files or open the system share sheet.
@@ -183,8 +183,8 @@ Features require scenario-specific verification on each client build; adaptation
 
 ## 客户端版本支持表<br>Supported client versions
 
-下表列出 **GramSieve 93 / 13.4.2** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留最新及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
-The table lists registered official Telegram builds for **GramSieve 93 / 13.4.2**. Both the Play and website channels retain the latest and previous versions. Match the package, version name and build number when choosing a client APK.
+下表列出 **GramSieve 114 / 13.4.4** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留最新及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
+The table lists registered official Telegram builds for **GramSieve 114 / 13.4.4**. Both the Play and website channels retain the latest and previous versions. Match the package, version name and build number when choosing a client APK.
 
 ### Telegram 官方版<br>Official Telegram
 
@@ -193,8 +193,8 @@ Play package: `org.telegram.messenger`; website package: `org.telegram.messenger
 
 | Telegram 版本 / Version | Play 构建号 / Build | 官网构建号 / Website build |
 | --- | --- | --- |
-| 13.4.2 | 73941 | 73949 |
-| 13.4.1 | 73821 | 73829 |
+| 13.4.4 | 74071 | 74079 |
+| 13.4.3 | 74031 | 74039 |
 
 后续每次适配新版本时，移除窗口之外的旧版映射；历史源码与旧发行版仍保留在 Git 历史中。<br>
 When a new version is adapted, maps outside this two-version window are removed. Historical source and prior releases remain in Git history.
