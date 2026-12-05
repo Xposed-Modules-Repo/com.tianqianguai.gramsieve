@@ -27,8 +27,8 @@
 
 ## 安装与启动<br>Setup
 
-GramSieve 114 登记官方 Telegram 13.4.4（Play 74071、官网 74079）及下表所列版本。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
-GramSieve 114 registers official Telegram 13.4.4 (Play 74071, website 74079) and the builds listed below. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
+GramSieve 115 登记官方 Telegram 13.4.3（Play 74031、官网 74039）及下表所列版本。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
+GramSieve 115 registers official Telegram 13.4.3 (Play 74031, website 74039) and the builds listed below. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
 
 官方 13.2.2 已补齐 Premium 贴纸标签隐藏的映射依赖，但仍缺少符合条件的可见标签实测；未单独验证的可选功能不能视为全部通过。<br>
 Official 13.2.2 includes the missing mapping dependencies for hiding the Premium sticker tab, but a qualifying visible tab has not been tested on a device; optional features not individually verified are not certified as passing.
@@ -183,8 +183,8 @@ Features require scenario-specific verification on each client build; adaptation
 
 ## 客户端版本支持表<br>Supported client versions
 
-下表列出 **GramSieve 114 / 13.4.4** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留最新及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
-The table lists registered official Telegram builds for **GramSieve 114 / 13.4.4**. Both the Play and website channels retain the latest and previous versions. Match the package, version name and build number when choosing a client APK.
+下表列出 **GramSieve 115 / 13.4.3** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留目标版本及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
+The table lists registered official Telegram builds for **GramSieve 115 / 13.4.3**. Both the Play and website channels retain the target version and its predecessor. Match the package, version name and build number when choosing a client APK.
 
 ### Telegram 官方版<br>Official Telegram
 
@@ -193,8 +193,8 @@ Play package: `org.telegram.messenger`; website package: `org.telegram.messenger
 
 | Telegram 版本 / Version | Play 构建号 / Build | 官网构建号 / Website build |
 | --- | --- | --- |
-| 13.4.4 | 74071 | 74079 |
 | 13.4.3 | 74031 | 74039 |
+| 13.4.2 | 73941 | 73949 |
 
 后续每次适配新版本时，移除窗口之外的旧版映射；历史源码与旧发行版仍保留在 Git 历史中。<br>
 When a new version is adapted, maps outside this two-version window are removed. Historical source and prior releases remain in Git history.
