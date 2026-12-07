@@ -22,13 +22,13 @@
   If GramSieve helps you, please consider leaving a Star.
 </p>
 
-**现已支持 NPatch 加载！已在改包名 Telegram 13.2.2 上实测模块加载、登录后重开、文字防撤回与连续编辑历史。**<br>
-**NPatch loading is now supported! Device tests on a renamed Telegram 13.2.2 client cover module loading, reopening after login, text anti-recall and consecutive edit history.**
+**现已支持 NPatch 和 LSPatch。**<br>
+**NPatch and LSPatch are now supported.**
 
 ## 安装与启动<br>Setup
 
-GramSieve 115 登记官方 Telegram 13.4.3（Play 74031、官网 74039）及下表所列版本。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
-GramSieve 115 registers official Telegram 13.4.3 (Play 74031, website 74039) and the builds listed below. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
+GramSieve 116 登记官方 Telegram 13.4.4（Play 74071、官网 74079）及下表所列版本。请使用支持 libxposed API 102 的 LSPosed 或兼容加载环境。<br>
+GramSieve 116 registers official Telegram 13.4.4 (Play 74071, website 74079) and the builds listed below. Use LSPosed supporting libxposed API 102 or a compatible loading environment.
 
 官方 13.2.2 已补齐 Premium 贴纸标签隐藏的映射依赖，但仍缺少符合条件的可见标签实测；未单独验证的可选功能不能视为全部通过。<br>
 Official 13.2.2 includes the missing mapping dependencies for hiding the Premium sticker tab, but a qualifying visible tab has not been tested on a device; optional features not individually verified are not certified as passing.
@@ -183,8 +183,8 @@ Features require scenario-specific verification on each client build; adaptation
 
 ## 客户端版本支持表<br>Supported client versions
 
-下表列出 **GramSieve 115 / 13.4.3** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留目标版本及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
-The table lists registered official Telegram builds for **GramSieve 115 / 13.4.3**. Both the Play and website channels retain the target version and its predecessor. Match the package, version name and build number when choosing a client APK.
+下表列出 **GramSieve 116 / 13.4.4** 登记的官方 Telegram 客户端版本。Play、官网两个渠道各保留目标版本及上一版。选择安装包时请同时核对包名、版本号和构建号。<br>
+The table lists registered official Telegram builds for **GramSieve 116 / 13.4.4**. Both the Play and website channels retain the target version and its predecessor. Match the package, version name and build number when choosing a client APK.
 
 ### Telegram 官方版<br>Official Telegram
 
@@ -193,8 +193,8 @@ Play package: `org.telegram.messenger`; website package: `org.telegram.messenger
 
 | Telegram 版本 / Version | Play 构建号 / Build | 官网构建号 / Website build |
 | --- | --- | --- |
+| 13.4.4 | 74071 | 74079 |
 | 13.4.3 | 74031 | 74039 |
-| 13.4.2 | 73941 | 73949 |
 
 后续每次适配新版本时，移除窗口之外的旧版映射；历史源码与旧发行版仍保留在 Git 历史中。<br>
 When a new version is adapted, maps outside this two-version window are removed. Historical source and prior releases remain in Git history.
@@ -340,6 +340,22 @@ adb -s <device> shell tail -n 300 /sdcard/Android/data/com.tianqianguai.gramsiev
 - [sample-global-rules.txt](examples/sample-global-rules.txt)
 - [sample-chat-rules.txt](examples/sample-chat-rules.txt)
 - [sample-config.json](examples/sample-config.json)
+
+## 我的其他项目<br>My other projects
+
+- [ReWeibo](https://github.com/Xposed-Modules-Repo/com.tianqianguai.reweibo) · 微博轻享版去广告、倒序时间线和阅读位置恢复。<br>
+  Ad removal, newest-first feeds, and saved reading position for Weibo Lite.
+- [XTQ](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) · X 安卓版的浏览历史、翻译和媒体保存。<br>
+  Browsing history, translation, and media saving for X on Android.
+- [域见 ScopeView](https://github.com/Xposed-Modules-Repo/io.github.zhongjitianqianguai.scopeview) · 查看 LSPosed 作用域、查找模块和管理更新。<br>
+  View LSPosed scopes, find modules, and manage updates.
+
+## 支持作者<br>Support the author
+
+如果你愿意赞赏，可以用微信扫描下方的码。<br>
+To support the project, scan the code below with WeChat.
+
+<a href="./docs/assets/wechat-appreciation.jpg"><img src="./docs/assets/wechat-appreciation.jpg" alt="微信赞赏码 / WeChat appreciation code" width="420"></a>
 
 ## 许可证<br>License
 
